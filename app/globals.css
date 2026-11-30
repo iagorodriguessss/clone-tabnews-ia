@@ -7,13 +7,23 @@ body {
   font-family: Arial, Helvetica, sans-serif;
 }
 
-ul {
-  margin: 0;
-  padding: 0;
-  list-style: none;
+main {
+  max-width: 40rem;
+  padding: 2rem;
   text-align: center;
+  font-size: 1.25rem;
+  line-height: 1.6;
+}
+
+h1 {
+  margin-top: 0;
+  font-size: clamp(2rem, 8vw, 3.5rem);
+  line-height: 1.2;
   text-transform: uppercase;
-  font-size: clamp(2rem, 10vw, 5rem);
-  font-weight: bold;
-  line-height: 1.5;
+}
+
+strong {
+  display: block;
+  font-size: clamp(2.5rem, 10vw, 4rem);
+  line-height: 1.2;
 }
