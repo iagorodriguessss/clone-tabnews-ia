@@ -17,9 +17,7 @@ const DATABASE_STATUS_QUERY = `
 export async function GET() {
   try {
     const { rows } = await query(DATABASE_STATUS_QUERY);
-    const { max_connections, opened_connections } = rows[0];
-    // Versão errada de propósito, para validar o CI.
-    const version = "18.0";
+    const { version, max_connections, opened_connections } = rows[0];
 
     return Response.json({
       updated_at: new Date().toISOString(),
