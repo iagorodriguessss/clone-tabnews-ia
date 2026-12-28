@@ -1,11 +1,20 @@
 import { Pool } from "pg";
 
+// Quando existe, a DATABASE_URL prevalece sobre as credenciais separadas. Ela usa
+// SSL, com validação do certificado, a menos que a própria URL defina outro modo,
+// como "?sslmode=disable".
+export const connectionConfig = process.env.DATABASE_URL
+  ? { connectionString: process.env.DATABASE_URL, ssl: true }
+  : {
+      host: process.env.POSTGRES_HOST,
+      port: process.env.POSTGRES_PORT,
+      user: process.env.POSTGRES_USER,
+      database: process.env.POSTGRES_DB,
+      password: process.env.POSTGRES_PASSWORD,
+    };
+
 const pool = new Pool({
-  host: process.env.POSTGRES_HOST,
-  port: process.env.POSTGRES_PORT,
-  user: process.env.POSTGRES_USER,
-  database: process.env.POSTGRES_DB,
-  password: process.env.POSTGRES_PASSWORD,
+  ...connectionConfig,
   connectionTimeoutMillis: 5_000,
 });
 

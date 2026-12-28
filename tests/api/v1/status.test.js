@@ -1,16 +1,12 @@
 import { Client } from "pg";
 import { afterAll, beforeAll, expect, inject, test } from "vitest";
+import { connectionConfig } from "../../../infra/database";
 
 const baseUrl = inject("baseUrl");
 
-// Acessa o banco sem passar pela aplicação, para ter com o que comparar.
-const client = new Client({
-  host: process.env.POSTGRES_HOST,
-  port: process.env.POSTGRES_PORT,
-  user: process.env.POSTGRES_USER,
-  database: process.env.POSTGRES_DB,
-  password: process.env.POSTGRES_PASSWORD,
-});
+// Acessa o mesmo banco da aplicação, mas sem passar por ela, para ter com o que
+// comparar.
+const client = new Client(connectionConfig);
 
 beforeAll(() => client.connect());
 afterAll(() => client.end());
