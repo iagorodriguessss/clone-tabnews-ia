@@ -48,3 +48,8 @@ test("GET /api/v1/status retorna a data atual e os dados do banco", async () => 
   expect(opened_connections).toBeGreaterThanOrEqual(2);
   expect(opened_connections).toBeLessThanOrEqual(max_connections);
 });
+
+// Sem expect de propósito, para validar o CI.
+test("GET /api/v1/status responde", async () => {
+  await fetch(`${baseUrl}/api/v1/status`);
+});
